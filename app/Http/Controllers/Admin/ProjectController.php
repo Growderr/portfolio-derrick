@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Admin\Concerns\HandlesImageUploads;
 use App\Models\Project;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -12,6 +13,8 @@ use Illuminate\View\View;
 
 class ProjectController extends Controller
 {
+    use HandlesImageUploads;
+
     public function index(): View
     {
         return view('admin.projects.index', [
@@ -57,11 +60,18 @@ class ProjectController extends Controller
         $data = $request->merge(['slug' => $slug])->validate([
             'title' => ['required', 'string', 'max:150'],
             'slug' => ['required', 'string', 'max:170', Rule::unique('projects', 'slug')->ignore($project)],
+            'category' => ['nullable', 'string', 'max:100'],
+            'summary' => ['nullable', 'string', 'max:300'],
             'description' => ['required', 'string', 'max:2000'],
+            'role' => ['nullable', 'string', 'max:150'],
+            'client' => ['nullable', 'string', 'max:150'],
+            'year' => ['nullable', 'string', 'max:30'],
+            'status' => ['required', 'string', 'max:50'],
             'tech_stack' => ['nullable', 'string', 'max:500'],
             'demo_url' => ['nullable', 'url', 'max:255'],
             'repo_url' => ['nullable', 'url', 'max:255'],
             'image_url' => ['nullable', 'url', 'max:255'],
+            'image' => ['nullable', 'image', 'max:4096'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:9999'],
             'is_featured' => ['nullable', 'boolean'],
         ]);
@@ -72,6 +82,8 @@ class ProjectController extends Controller
             ->values()
             ->all();
         $data['is_featured'] = $request->boolean('is_featured');
+        $data['image_url'] = $this->imageUrl($request, 'image', $project?->image_url, 'projects');
+        unset($data['image']);
 
         return $data;
     }

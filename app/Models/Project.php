@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 class Project extends Model
@@ -10,7 +11,13 @@ class Project extends Model
     protected $fillable = [
         'title',
         'slug',
+        'category',
+        'summary',
         'description',
+        'role',
+        'client',
+        'year',
+        'status',
         'tech_stack',
         'demo_url',
         'repo_url',
@@ -35,5 +42,10 @@ class Project extends Model
                 $project->slug = Str::slug($project->title);
             }
         });
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProjectImage::class)->orderBy('sort_order')->orderBy('id');
     }
 }

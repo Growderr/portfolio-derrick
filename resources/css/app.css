@@ -9,3 +9,78 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        text-rendering: optimizeLegibility;
+    }
+
+    html {
+        color-scheme: light;
+    }
+
+    html.dark {
+        color-scheme: dark;
+    }
+
+    html:not(.dark) body {
+        background: #fafaf9;
+        color: #1c1917;
+    }
+
+    html:not(.dark) input,
+    html:not(.dark) textarea,
+    html:not(.dark) select {
+        background: #ffffff;
+        color: #1c1917;
+    }
+
+    html:not(.dark) input::placeholder,
+    html:not(.dark) textarea::placeholder {
+        color: #78716c;
+    }
+}
+
+@layer utilities {
+    .fade-in {
+        animation: fade-in 0.7s ease both;
+    }
+
+    .prose-portfolio h2 {
+        margin-top: 2rem;
+        font-size: 1.5rem;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+    }
+
+    .prose-portfolio p,
+    .prose-portfolio li {
+        color: color-mix(in oklab, currentColor 76%, transparent);
+        line-height: 1.9;
+    }
+
+    .prose-portfolio a {
+        color: #0f766e;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
